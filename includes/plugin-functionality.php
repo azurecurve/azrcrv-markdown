@@ -25,7 +25,7 @@ function markdown_shortcode( $atts, $content = null ) {
 
 		$output = do_shortcode( $output );
 
-		$new_content = $Parsedown->text( $content );
+		$new_content = $Parsedown->text( $output );
 
 	} else {
 

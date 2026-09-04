@@ -183,15 +183,16 @@ $tab_settings       = '
 
 		foreach ( $posttypes as $posttype ) {
 
-			if ( $posttype->name != 'revision' and $posttype->name != 'page' and $posttype->name != 'post' ) {
+			// No need to exclude 'revision'/'page'/'post' here: get_post_types()
+			// was already called above with '_builtin' => false, which excludes
+			// every built-in post type (including those three) on its own.
+			if ( isset( $options['allow_markdown']['post_types'][ $posttype->name ] ) ) {
+				$current_setting = $options['allow_markdown']['post_types'][ $posttype->name ];
+			} else {
+				$current_setting = 0;
+			}
 
-				if ( isset( $options['allow_markdown']['post_types'][ $posttype->name ] ) ) {
-					$current_setting = $options['allow_markdown']['post_types'][ $posttype->name ];
-				} else {
-					$current_setting = 0;
-				}
-
-				$tab_settings .= '<tr>
+			$tab_settings .= '<tr>
 			
 										<th scope="row">
 										
@@ -207,8 +208,8 @@ $tab_settings       = '
 														' . sprintf( esc_html__( 'Allow markdown in %s?', 'azrcrv-m' ), $posttype->labels->name ) . '
 												</legend>
 												
-												<label for="allow_page_markdown">
-													<input name="post_types[' . $posttype->name . ']" type="checkbox" id="post_types[' . $posttype->name . ']" value="1" ' . checked( '1', $current_setting, false ) . ' /> ' . sprintf( esc_html__( 'Allows markdown supplied in %s content to be parsed.', 'azrcrv-m' ), $posttype->labels->name ) . '
+												<label for="post_types_' . esc_attr( $posttype->name ) . '">
+													<input name="post_types[' . esc_attr( $posttype->name ) . ']" type="checkbox" id="post_types_' . esc_attr( $posttype->name ) . '" value="1" ' . checked( '1', $current_setting, false ) . ' /> ' . sprintf( esc_html__( 'Allows markdown supplied in %s content to be parsed.', 'azrcrv-m' ), $posttype->labels->name ) . '
 												</label>
 												
 											</fieldset>
@@ -217,7 +218,6 @@ $tab_settings       = '
 										
 									</tr>';
 
-			}
 		}
 	}
 

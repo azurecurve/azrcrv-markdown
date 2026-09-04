@@ -14,17 +14,19 @@ namespace azurecurve\Markdown;
 $plugin_array = get_option( 'azrcrv-plugin-menu' );
 
 $plugin_list = '';
-foreach ( $plugin_array as $plugin_name => $plugin_details ) {
-	if ( $plugin_details['retired'] == 0 ) {
-		$alternative_color = '';
-		if ( isset( $plugin_details['bright'] ) and $plugin_details['bright'] == 1 ) {
-			$alternative_color = 'bright-';
-		}
-		if ( isset( $plugin_details['premium'] ) and $plugin_details['premium'] == 1 ) {
-			$alternative_color = 'premium-';
-		}
-		if ( ! is_plugin_active( $plugin_details['plugin_link'] ) ) {
-			$plugin_list .= "<a href='{$plugin_details['dev_URL']}' class='azrcrv-{$alternative_color}plugin-index'>{$plugin_name}</a>";
+if ( is_array( $plugin_array ) ) {
+	foreach ( $plugin_array as $plugin_name => $plugin_details ) {
+		if ( $plugin_details['retired'] == 0 ) {
+			$alternative_color = '';
+			if ( isset( $plugin_details['bright'] ) and $plugin_details['bright'] == 1 ) {
+				$alternative_color = 'bright-';
+			}
+			if ( isset( $plugin_details['premium'] ) and $plugin_details['premium'] == 1 ) {
+				$alternative_color = 'premium-';
+			}
+			if ( ! is_plugin_active( $plugin_details['plugin_link'] ) ) {
+				$plugin_list .= "<a href='{$plugin_details['dev_URL']}' class='azrcrv-{$alternative_color}plugin-index'>{$plugin_name}</a>";
+			}
 		}
 	}
 }

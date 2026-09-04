@@ -2,8 +2,8 @@
 /**
  * ------------------------------------------------------------------------------
  * Plugin Name:		Markdown
- * Description:		Allows markdown to be converted to HTML markup in post, pages or by wrapping in a shortcode.
- * Version:			3.1.0
+ * Description:		Allows markdown to be converted to HTML markup.
+ * Version:			3.1.1
  * Requires CP:		1.0
  * Requires PHP:	8.2
  * Author:			azurecurve

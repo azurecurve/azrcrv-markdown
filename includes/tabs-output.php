@@ -13,7 +13,7 @@ namespace azurecurve\Markdown;
  */
 ?>
 
-<form method="post" action="admin-post.php">
+<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 
 		<input type="hidden" name="action" value="<?php echo esc_attr( PLUGIN_UNDERSCORE ); ?>_save_options" />
 
