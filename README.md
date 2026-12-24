@@ -36,6 +36,10 @@ This plugin is developed for ClassicPress, but will likely work on WordPress.
 
 ## Changelog
 
+### [Version 3.1.2](https://github.com/azurecurve/azrcrv-markdown/releases/tag/v3.1.2)
+
+* Update UpdateClient.class.php to 2.6.0.
+
 ### [Version 3.1.1](https://github.com/azurecurve/azrcrv-markdown/releases/tag/v3.1.1)
 
 * Fixed the [markdown] shortcode discarding its own html_entity_decode()/trim()/do_shortcode() work and running Parsedown against the original, unprocessed content instead - nested shortcodes inside a [markdown]...[/markdown] block are now actually expanded before conversion.

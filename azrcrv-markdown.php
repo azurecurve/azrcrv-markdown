@@ -3,7 +3,7 @@
  * ------------------------------------------------------------------------------
  * Plugin Name:		Markdown
  * Description:		Allows markdown to be converted to HTML markup.
- * Version:			3.1.1
+ * Version:			3.1.2
  * Requires CP:		1.0
  * Requires PHP:	8.2
  * Author:			azurecurve
